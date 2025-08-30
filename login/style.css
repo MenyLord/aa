@@ -1,0 +1,242 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #F5F6FA; 
+  color: #2A3F54; 
+}
+
+.parent {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.div1 {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.div4 {
+  width: 300px;
+  height: 100%;
+  padding: 20px;
+  background-color: #FFFFFF;
+  border-left: 1px solid #E0E6ED; 
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  color: #2A3F54; 
+  text-align: center;
+  font-size: 32px;
+  margin: 0 0 15px 0;
+}
+
+.controlsForms {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #FF6B6B; 
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  gap: 15px;
+}
+
+.controls {
+  background-color: #FFFFFF;
+  color: #2A3F54;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05); 
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #4ECDC4; 
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: #FFFFFF;
+  color: #2A3F54;
+  box-sizing: border-box;
+}
+
+button {
+  background-color: #FF6B6B; 
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #E55A5A; 
+  transform: translateY(-1px);
+}
+
+#iconSelect {
+  background-color: #4ECDC4; 
+  border: 1px solid #3A9A8F; 
+  color: #FFFFFF;
+}
+
+#placeInfo {
+  margin-top: 20px;
+  color: #6B7C93; 
+}
+
+.login-header {
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.login-btn {
+  background-color: #4ECDC4; 
+  color: #FFFFFF;
+  padding: 10px 25px;
+  border-radius: 25px;
+}
+
+.login-btn:hover {
+  background-color: #3A9A8F; 
+}
+
+input::placeholder {
+  color: #A8B6C4; 
+}
+
+
+.Drapsado { background-color: #FFE08A; } 
+.Lluvia { background-color: #A0C8F8; } 
+.Soleado { background-color: #FFB347; } 
+
+.iconos-redes {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.icono {
+  width: 50px;
+  height: 50px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.icono:hover {
+  transform: scale(1.1);
+}
+
+/* Color WhatsApp */
+.whatsapp path:nth-child(1) {
+  fill: #25D366;
+}
+
+/* Color Instagram */
+.instagram stop:nth-child(1) {
+  stop-color: #fdf497;
+}
+.instagram stop:nth-child(2) {
+  stop-color: #fdf497;
+}
+.instagram stop:nth-child(3) {
+  stop-color: #fd5949;
+}
+.instagram stop:nth-child(4) {
+  stop-color: #d6249f;
+}
+.instagram stop:nth-child(5) {
+  stop-color: #285AEB;
+}
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ff6b6b;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transition: all 0.3s ease-out;
+  mix-blend-mode: difference;
+  z-index: 9999;
+}
+
+.cursor-trail {
+  width: 8px;
+  height: 8px;
+  background: #4ecdc4;
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+}
+ /* Cursor principal con efecto neón */
+ .custom-cursor {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #00ff88;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: 
+      transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      border-color 0.3s ease;
+  z-index: 9999;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+  animation: cursorPulse 1.5s infinite;
+}
+
+/* Trail con partículas */
+.cursor-trail {
+  width: 8px;
+  height: 8px;
+  background: #ff0077;
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Animación de pulso */
+@keyframes cursorPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* Efecto al hacer hover en elementos interactivos */
+a, button, [data-cursor-hover] {
+  cursor: none !important;
+  transition: transform 0.3s ease;
+}
+
+a:hover, button:hover {
+  transform: scale(1.05);
+}

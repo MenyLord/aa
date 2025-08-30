@@ -1,0 +1,91 @@
+
+
+<head>
+  <h1>Mapon</h1>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<script type="module" src="login.js"></script>
+  <link rel="stylesheet" type="text/css" href="style1.css" />
+</head>
+
+<input class="c-checkbox" type="checkbox" id="start">
+<input class="c-checkbox" type="checkbox" id="progress2">
+<input class="c-checkbox" type="checkbox" id="progress3">
+<input class="c-checkbox" type="checkbox" id="finish">
+<div class="c-form__progress"></div>
+
+<div class="c-formContainer">
+<div class="c-welcome">Welcome aboard!</div>
+<form class="c-form" action="" id="myForm">
+  <div class="c-form__group">
+    <label class="c-form__label" for="username">
+      <input
+          type="text"
+          id="username"
+          class="c-form__input"
+          placeholder=" "
+          pattern="[^\s]+"
+          required>
+      <label class="c-form__next" for="progress2" role="button">
+          <span class="c-form__nextIcon"></span>
+      </label>
+      <span class="c-form__groupLabel">Create your username.</span>
+      <b class="c-form__border"></b>
+    </label>
+  </div>
+
+  <div class="c-form__group">
+    <label class="c-form__label" for="femail">
+      <input 
+          type="email" 
+          id="femail" 
+          class="c-form__input" 
+          placeholder=" "
+          pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" 
+          title="Ejemplo válido: nombre@dominio.com" 
+          required>
+      <label class="c-form__next" for="progress3" role="button">
+          <span class="c-form__nextIcon"></span>
+      </label>
+      <span class="c-form__groupLabel">What's your email?</span>
+      <b class="c-form__border"></b>
+    </label>
+  </div>
+
+  <div class="c-form__group">
+    <label class="c-form__label" for="fpass">
+      <input
+          type="password"
+          id="fpass"
+          class="c-form__input"
+          placeholder=" "
+          required>
+
+      <button 
+          class="c-form__next" 
+          type="submit"
+          id="submitBtn">
+          <span class="c-form__nextIcon"></span>
+      </button>
+      <span class="c-form__groupLabel">Create your password.</span>
+      <b class="c-form__border"></b>
+    </label>
+  </div>
+  <div id="errorMessage" class="hidden"></div>
+
+<script>
+// Mostrar mensaje si existe error
+const urlParams = new URLSearchParams(window.location.search);
+const errorType = urlParams.get('error');
+
+if (errorType === 'user_exists') {
+    document.getElementById('errorMessage').textContent = 'El usuario ya está registrado. Por favor inicia sesión.';
+    document.getElementById('errorMessage').classList.remove('hidden');
+}
+</script>
+  <label class="c-form__toggle" for="start">Register<span class="c-form__toggleIcon"></span></label>
+</form>
+</div>
+
+

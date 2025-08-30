@@ -1,0 +1,208 @@
+<html>
+  <head>
+    <title>Mapon</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <div class="custom-cursor"></div>
+<div class="cursor-trail"></div>
+      <a href="login.html" class="login-btn">Login</a>
+    </header>
+
+    <div class="parent">
+     
+      <div class="div1">
+        
+        <header>
+        </header>
+        
+       
+        <div class="business-header">
+        </div>
+
+        
+        <section class="map">
+          <div id="map"></div>
+          <script>
+            (g => {
+              var h, a, k, p = "The Google Maps JavaScript API", c = "google", l = "importLibrary", q = "__ib__", m = document, b = window;
+              b = b[c] || (b[c] = {});
+              var d = b.maps || (b.maps = {}), r = new Set(), e = new URLSearchParams(), u = () => h || (h = new Promise(async (f, n) => {
+                await (a = m.createElement("script"));
+                e.set("libraries", [...r] + "");
+                for (k in g) e.set(k.replace(/[A-Z]/g, t => "_" + t[0].toLowerCase()), g[k]);
+                e.set("callback", c + ".maps." + q);
+                a.src = `https://maps.${c}apis.com/maps/api/js?` + e;
+                d[q] = f;
+                a.onerror = () => h = n(Error(p + " could not load."));
+                a.nonce = m.querySelector("script[nonce]")?.nonce || "";
+                m.head.append(a)
+              }));
+              d[l] ? console.warn(p + " only loads once. Ignoring:", g) : d[l] = (f, ...n) => r.add(f) && u().then(() => d[l](f, ...n))
+            })({
+              key: "AIzaSyD5qgBi2u00gnpbGPzKLbPGS9UtWpUWE9c", v: "weekly"
+            });
+          </script>
+        </section>
+      </div>
+
+      
+      <section class="controls">
+        <h1>MAPA</h1>
+        <form action="" class="controlsForms">
+          <label for="longitude">Longitude: </label>
+          <input type="text" name="Longitude" id="longitude" />
+
+          <label for="latitude">Latitude: </label>
+          <input type="text" name="latitude" id="latitude" />
+
+          <label for="zoomInput">Zoom: </label>
+          <input type="number" name="zoomInput" id="zoomInput" min="1" max="20" value="16" />
+
+          <label for="locationSelect" id="locationSelect">Location: </label>
+          <select id="wondersSelect">
+            <option value="" selected disabled>Selecciona una maravilla del mundo</option>
+          </select>
+
+          <label for="distanceInput">Distancia (km):</label>
+          <input type="text" id="distanceInput" readonly />
+
+          <input type="button" id="buttonSet" value="Move to" />
+
+          <label for="iconSelect">Seleccione un Icono: </label>
+          <select id="iconSelect">
+            <option value="defaultMarker">Marcador Rojo</option>
+            <option value="blueMarker">Marcador Azul</option>
+            <option value="greenMarker">Marcador Verde</option>
+            <option value="yellowMarker">Marcador Amarillo</option>
+            <option value="purpleMarker">Marcador Morado</option>
+            <option value="orangeMarker">Marcador Naranja</option>
+          </select>
+
+          <div class="icon-container">
+            <img id="iconImage" alt="" class="iconImage" />
+          </div>
+
+          <h2>Consulta el Clima</h2>
+          <div id="resultado"></div>
+
+          <div class="icon-container">
+            <img id="iconImage" alt="" class="iconImage" />
+          </div>
+        </form>
+      </section>
+
+      
+      <script type="module" src="index.js"></script>
+      <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-analytics.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyDe5xSufdutcYMGnurd3H172elUzROwD0o",
+          authDomain: "maponfbase.firebaseapp.com",
+          projectId: "maponfbase",
+          storageBucket: "maponfbase.firebasestorage.app",
+          messagingSenderId: "257982590172",
+          appId: "1:257982590172:web:574ae7288f8daab7a6d819",
+          measurementId: "G-LZ3N0QY8TB"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+      </script>
+    </div>
+    <script>
+      const cursor = document.querySelector('.custom-cursor');
+      const trail = document.querySelector('.cursor-trail');
+      let mouseX = 0, mouseY = 0, trailX = 0, trailY = 0;
+  
+      // Movimiento suave con interpolación
+      function animate() {
+          // Movimiento principal
+          cursor.style.left = mouseX - 12 + 'px';
+          cursor.style.top = mouseY - 12 + 'px';
+          
+          // Movimiento del trail con retraso
+          trailX += (mouseX - trailX) * 0.1;
+          trailY += (mouseY - trailY) * 0.1;
+          trail.style.left = trailX - 4 + 'px';
+          trail.style.top = trailY - 4 + 'px';
+          trail.style.opacity = '0.7';
+          
+          requestAnimationFrame(animate);
+      }
+  
+      document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+      });
+  
+      // Efectos hover
+      document.querySelectorAll('a, button, [data-cursor-hover]').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+              cursor.style.transform = 'scale(1.6)';
+              cursor.style.borderColor = '#ff0077';
+              cursor.style.boxShadow = '0 0 25px rgba(255, 0, 119, 0.7)';
+          });
+          
+          el.addEventListener('mouseleave', () => {
+              cursor.style.transform = 'scale(1)';
+              cursor.style.borderColor = '#00ff88';
+              cursor.style.boxShadow = '0 0 15px rgba(0, 255, 136, 0.5)';
+          });
+      });
+  
+      // Iniciar animación
+      animate();
+  </script>
+    
+    <dialog class="popup">
+      <h1>Set Data</h1>
+      <form class="form" action="">
+        <div class="form-group">
+          <label for="latitude">Latitude</label><hr>
+          <input type="text" value="" name="inpLatitude" id="inpLatitude" disabled/>
+          <small class="form-text text-muted"></small>
+        </div>
+        <div class="form-group">
+          <label for="longitude">Longitude</label><hr>
+          <input type="text" value="" name="inpLongitude" id="inpLongitude" disabled />
+          <small class="form-text text-muted"></small>
+        </div><hr>
+        <div class="form-group">
+          <label for="inpName">Place name</label><hr>
+          <input type="text" value="" name="placeName" id="placeName" required/>
+          <small id="smallWarning" class="form-text text-muted"></small>
+        </div><hr>
+        <input id="pupopButton" type="submit" value="Save" class="btn btn-primary"/>
+      </form>
+    </dialog>
+    <div class="iconos-redes">
+      <h1>Mis Redes</h1>
+      <!-- WhatsApp -->
+      <a href="https://web.whatsapp.com/" target="_blank" class="icono">
+          <svg class="whatsapp" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
+          </svg>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/menyygm/" target="_blank" class="icono">
+          <svg class="instagram" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                  <linearGradient id="gradInsta" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#fdf497"/>
+                      <stop offset="5%" stop-color="#fdf497"/>
+                      <stop offset="45%" stop-color="#fd5949"/>
+                      <stop offset="60%" stop-color="#d6249f"/>
+                      <stop offset="90%" stop-color="#285AEB"/>
+                  </linearGradient>
+              </defs>
+              <path fill="url(#gradInsta)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+      </a>
+  </div>
+  </body>
+</html>
